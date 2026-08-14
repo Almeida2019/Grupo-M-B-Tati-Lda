@@ -5,8 +5,14 @@
 import { Link } from "wouter";
 import { Home, ArrowRight } from "lucide-react";
 import { NAV_ITEMS } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function NotFound() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const navItems = NAV_ITEMS[lang];
+
   return (
     <section className="relative min-h-[80vh] flex items-center bg-[oklch(0.16_0.005_260)] overflow-hidden">
       <div className="absolute inset-0 texture-grid" />
@@ -19,10 +25,10 @@ export default function NotFound() {
           404
         </div>
         <h1 className="font-['Barlow_Condensed'] font-extrabold text-white text-3xl md:text-4xl mb-4">
-          Página Não Encontrada
+          {t.notFound.title}
         </h1>
         <p className="font-['Source_Sans_3'] text-white/60 text-base max-w-md mx-auto mb-10">
-          A página que procura não existe ou foi movida. Use os atalhos abaixo para continuar a navegar.
+          {t.notFound.text}
         </p>
 
         <Link
@@ -30,11 +36,11 @@ export default function NotFound() {
           className="inline-flex items-center gap-2 bg-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.48_0.20_22)] text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 transition-colors mb-12"
         >
           <Home size={16} />
-          Voltar ao Início
+          {t.notFound.backHome}
         </Link>
 
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 max-w-lg mx-auto">
-          {NAV_ITEMS.filter((i) => i.path !== "/").map((item) => (
+          {navItems.filter((i) => i.path !== "/").map((item) => (
             <Link
               key={item.path}
               href={item.path}

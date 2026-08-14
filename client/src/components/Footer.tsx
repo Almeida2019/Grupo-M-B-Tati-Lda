@@ -6,8 +6,15 @@
 import { Link } from "wouter";
 import { MessageCircle, Facebook, Instagram, MapPin, Phone, Mail } from "lucide-react";
 import { NAV_ITEMS, SERVICES, CONTACT, IMAGES } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const navItems = NAV_ITEMS[lang];
+  const services = SERVICES[lang];
+
   return (
     <footer className="bg-[oklch(0.10_0.005_260)] text-white">
       {/* Red top accent */}
@@ -23,7 +30,7 @@ export default function Footer() {
               className="h-14 w-auto object-contain mb-5"
             />
             <p className="font-['Source_Sans_3'] text-white/50 text-sm leading-relaxed mb-6">
-              Colaborações Estratégicas e Soluções de Excelência. Especialistas em Petróleo e Gás desde 2005.
+              {t.footer.tagline}
             </p>
             <div className="flex gap-3">
               {[
@@ -48,10 +55,10 @@ export default function Footer() {
           {/* Navigation */}
           <div>
             <h4 className="font-['Barlow_Condensed'] font-bold text-white text-sm tracking-[0.2em] uppercase mb-5">
-              Navegação
+              {t.footer.navigation}
             </h4>
             <ul className="space-y-2">
-              {NAV_ITEMS.map((link) => (
+              {navItems.map((link) => (
                 <li key={link.path}>
                   <Link
                     href={link.path}
@@ -67,10 +74,10 @@ export default function Footer() {
           {/* Services */}
           <div>
             <h4 className="font-['Barlow_Condensed'] font-bold text-white text-sm tracking-[0.2em] uppercase mb-5">
-              Serviços
+              {t.footer.services}
             </h4>
             <ul className="space-y-2">
-              {SERVICES.map((service) => (
+              {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/servicos/${service.slug}`}
@@ -87,7 +94,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h4 className="font-['Barlow_Condensed'] font-bold text-white text-sm tracking-[0.2em] uppercase mb-5">
-              Contacto
+              {t.footer.contact}
             </h4>
             <div className="space-y-3">
               <p className="font-['Source_Sans_3'] text-white/50 text-sm flex items-start gap-2">
@@ -127,7 +134,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container py-5 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="font-['Source_Sans_3'] text-white/30 text-xs">
-            © {new Date().getFullYear()} Grupo M&B Tati, LDA. Todos os direitos reservados.
+            © {new Date().getFullYear()} Grupo M&B Tati, LDA. {t.footer.rights}
           </p>
           <p className="font-['Source_Sans_3'] text-white/30 text-xs">
             Luanda, Angola

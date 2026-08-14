@@ -10,25 +10,31 @@ import SectionHeading from "@/components/SectionHeading";
 import Placeholder from "@/components/Placeholder";
 import CtaBand from "@/components/CtaBand";
 import { EVENTS, IMAGES } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function Events() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const events = EVENTS[lang];
+
   return (
     <>
       <PageHero
-        eyebrow="Novidades"
-        title="Eventos &"
-        highlight="Anúncios"
-        subtitle="Acompanhe as parcerias, certificações e marcos mais recentes do Grupo M&B Tati."
+        eyebrow={t.eventsPage.eyebrow}
+        title={t.eventsPage.title}
+        highlight={t.eventsPage.highlight}
+        subtitle={t.eventsPage.subtitle}
         image={IMAGES.refinery}
-        crumbs={[{ label: "Eventos" }]}
+        crumbs={[{ label: t.eventsPage.crumb }]}
       />
 
       <section className="py-24 bg-white">
         <div className="container">
-          <SectionHeading eyebrow="Últimas Notícias" title="Em" highlight="Destaque" className="mb-16" />
+          <SectionHeading eyebrow={t.eventsPage.sectionEyebrow} title={t.eventsPage.sectionTitle} highlight={t.eventsPage.sectionHighlight} className="mb-16" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {EVENTS.map((item) => (
+            {events.map((item) => (
               <Link
                 key={item.slug}
                 href={`/eventos/${item.slug}`}
@@ -58,7 +64,7 @@ export default function Events() {
                     {item.description}
                   </p>
                   <div className="flex items-center gap-2 text-[oklch(0.38_0.18_22)] opacity-50 group-hover:opacity-100 transition-all duration-300">
-                    <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">Ler Mais</span>
+                    <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">{t.eventsSection.readMore}</span>
                     <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                   </div>
                 </div>

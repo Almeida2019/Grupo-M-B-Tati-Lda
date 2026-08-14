@@ -9,29 +9,31 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBand from "@/components/CtaBand";
 import { PARTNERS, CLIENTS, IMAGES } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
-const benefits = [
-  { icon: Globe, title: "Alcance Global", text: "Acesso a fornecedores e tecnologias líderes em várias indústrias, em qualquer parte do mundo." },
-  { icon: ShieldCheck, title: "Qualidade Garantida", text: "Parceiros homologados que cumprem os padrões internacionais da indústria de petróleo e gás." },
-  { icon: Handshake, title: "Relações de Confiança", text: "Colaborações de longo prazo construídas sobre transparência e resultados comprovados." },
-];
+const benefitIcons = [Globe, ShieldCheck, Handshake];
 
 export default function Partners() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const benefits = t.partnersPage.benefits.map((b, i) => ({ ...b, icon: benefitIcons[i] }));
+
   return (
     <>
       <PageHero
-        eyebrow="Nossas Alianças"
-        title="Parceiros &"
-        highlight="Clientes"
-        subtitle="Descubra as parcerias estratégicas que impulsionam o nosso sucesso e beneficiam diretamente os nossos clientes."
+        eyebrow={t.partnersPage.eyebrow}
+        title={t.partnersPage.title}
+        highlight={t.partnersPage.highlight}
+        subtitle={t.partnersPage.subtitle}
         image={IMAGES.luanda}
-        crumbs={[{ label: "Parceiros" }]}
+        crumbs={[{ label: t.partnersPage.crumb }]}
       />
 
       {/* Partners grid */}
       <section className="py-24 bg-white">
         <div className="container">
-          <SectionHeading eyebrow="Alianças Estratégicas" title="Parceiros" highlight="Globais" align="center" className="mb-16" />
+          <SectionHeading eyebrow={t.partnersPage.gridEyebrow} title={t.partnersPage.gridTitle} highlight={t.partnersPage.gridHighlight} align="center" className="mb-16" />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {PARTNERS.map((partner) => (
               <div
@@ -55,7 +57,7 @@ export default function Partners() {
         <div className="absolute inset-0 texture-grid" />
         <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <SectionHeading eyebrow="Por Que Colaborar" title="O Valor de uma" highlight="Parceria" tone="dark" />
+            <SectionHeading eyebrow={t.partnersPage.benefitsEyebrow} title={t.partnersPage.benefitsTitle} highlight={t.partnersPage.benefitsHighlight} tone="dark" />
             <div className="space-y-8 mt-10">
               {benefits.map(({ icon: Icon, title, text }) => (
                 <div key={title} className="flex gap-5 group">
@@ -78,7 +80,7 @@ export default function Partners() {
             />
             <div className="absolute -bottom-6 -left-4 md:-left-8 bg-[oklch(0.38_0.18_22)] text-white px-6 py-4 shadow-2xl">
               <div className="font-['Barlow_Condensed'] font-extrabold text-4xl leading-none">50+</div>
-              <div className="font-['Barlow'] text-white/80 text-xs tracking-[0.2em] uppercase mt-1">Parceiros Globais</div>
+              <div className="font-['Barlow'] text-white/80 text-xs tracking-[0.2em] uppercase mt-1">{t.partnersPage.globalPartnersBadge}</div>
             </div>
           </div>
         </div>
@@ -88,10 +90,10 @@ export default function Partners() {
       <section className="py-24 bg-[oklch(0.97_0.008_60)]">
         <div className="container">
           <SectionHeading
-            eyebrow="Quem Confia em Nós"
-            title="Clientes"
-            highlight="Satisfeitos"
-            lead="Dedicados à excelência no atendimento às necessidades dos nossos clientes."
+            eyebrow={t.partnersPage.clientsEyebrow}
+            title={t.partnersPage.clientsTitle}
+            highlight={t.partnersPage.clientsHighlight}
+            lead={t.partnersPage.clientsLead}
             align="center"
             className="mb-16"
           />
@@ -114,7 +116,7 @@ export default function Partners() {
               href="/contato"
               className="inline-flex items-center gap-2 border border-[oklch(0.38_0.18_22)] text-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.38_0.18_22)] hover:text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 transition-colors group"
             >
-              Torne-se Nosso Parceiro
+              {t.partnersPage.becomePartner}
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </div>

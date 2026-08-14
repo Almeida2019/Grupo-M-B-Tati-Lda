@@ -7,27 +7,17 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import CountUp from "@/components/CountUp";
-
-const milestones = [
-  { year: "2005", event: "Fundação do Grupo M&B TATI, Lda em Luanda, Angola" },
-  { year: "2010", event: "Expansão para serviços de Procurement e Oil & Gas" },
-  { year: "2018", event: "Estabelecimento de rede global de parceiros estratégicos" },
-  { year: "2023", event: "Parceria oficial com SAIW para certificação de soldadura em Angola" },
-  { year: "2024", event: "Parceria com Tubefit Engineers para válvulas e conexões" },
-];
-
-const highlights = [
-  "Especialistas em Petróleo e Gás",
-  "Representação oficial da SAIW em Angola",
-  "Rede global de parceiros estratégicos",
-  "Clientes como TotalEnergies, Chevron e Sonangol",
-  "Mais de 20 anos de experiência no mercado",
-  "Soluções personalizadas para cada cliente",
-];
+import { MILESTONES, HIGHLIGHTS } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function AboutSection() {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const milestones = MILESTONES[lang];
+  const highlights = HIGHLIGHTS[lang];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -42,7 +32,7 @@ export default function AboutSection() {
     <section id="quem-somos" className="py-24 bg-white relative overflow-hidden">
       {/* Background section number */}
       <div className="section-number" style={{ fontSize: "clamp(4rem, 13vw, 10rem)", top: "-1rem", left: "-1rem" }}>
-        SOBRE
+        {lang === "pt" ? "SOBRE" : "ABOUT"}
       </div>
 
       <div className="container relative z-10">
@@ -51,20 +41,20 @@ export default function AboutSection() {
           <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <span className="block w-12 h-0.5 bg-[oklch(0.38_0.18_22)] mb-4" />
             <p className="font-['Barlow'] font-semibold text-[oklch(0.38_0.18_22)] text-sm tracking-[0.3em] uppercase mb-2">
-              Nossa História
+              {t.aboutSection.eyebrow}
             </p>
             <h2
               className="font-['Barlow_Condensed'] font-extrabold text-[oklch(0.16_0.005_260)] leading-none mb-8"
               style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)" }}
             >
-              Quem <span className="text-[oklch(0.38_0.18_22)]">Somos</span>
+              {t.aboutSection.titlePlain} <span className="text-[oklch(0.38_0.18_22)]">{t.aboutSection.titleHighlight}</span>
             </h2>
 
             <p className="font-['Source_Sans_3'] text-[oklch(0.4_0.01_260)] text-base leading-relaxed mb-6">
-              Criado em 2005, o Grupo M&B TATI, Lda surgiu como uma empresa de serviços focada no setor de Petróleo e Gás, sem negligenciar outros setores de atividade, em linha com a visão e experiência dos seus fundadores.
+              {t.aboutSection.paragraph1}
             </p>
             <p className="font-['Source_Sans_3'] text-[oklch(0.4_0.01_260)] text-base leading-relaxed mb-10">
-              Ao longo dos anos, alcançamos várias etapas significativas que fortaleceram ainda mais a nossa presença e capacidades no mercado angolano e além das fronteiras nacionais.
+              {t.aboutSection.paragraph2}
             </p>
 
             {/* Timeline */}
@@ -93,7 +83,7 @@ export default function AboutSection() {
               href="/quem-somos"
               className="inline-flex items-center gap-2 mt-10 border border-[oklch(0.38_0.18_22)] text-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.38_0.18_22)] hover:text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 transition-colors group"
             >
-              Conheça a Nossa História
+              {t.aboutSection.cta}
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </div>
@@ -106,7 +96,7 @@ export default function AboutSection() {
           >
             <div className="bg-[oklch(0.97_0.008_60)] border border-[oklch(0.88_0.005_60)] p-8 mb-8">
               <h3 className="font-['Barlow_Condensed'] font-bold text-[oklch(0.16_0.005_260)] text-2xl mb-6">
-                Por Que Nos Destacamos
+                {t.aboutSection.highlightsTitle}
               </h3>
               <div className="space-y-4">
                 {highlights.map((highlight, index) => (
@@ -129,10 +119,10 @@ export default function AboutSection() {
             {/* Stats */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { number: "2005", label: "Ano de Fundação" },
-                { number: "20+", label: "Anos de Experiência" },
-                { number: "50+", label: "Parceiros Globais" },
-                { number: "100+", label: "Projetos Realizados" },
+                { number: "2005", label: t.aboutSection.statFounded },
+                { number: "20+", label: t.aboutSection.statExperience },
+                { number: "50+", label: t.aboutSection.statPartners },
+                { number: "100+", label: t.aboutSection.statProjects },
               ].map((stat) => (
                 <div key={stat.label} className="bg-[oklch(0.16_0.005_260)] p-5 border-l-2 border-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.20_0.005_260)] transition-colors duration-300">
                   <CountUp

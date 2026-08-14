@@ -9,15 +9,20 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import NotFound from "@/pages/NotFound";
 import { SERVICES, IMAGES } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function ServiceDetail() {
   const { slug } = useParams();
-  const service = SERVICES.find((s) => s.slug === slug);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const services = SERVICES[lang];
+  const service = services.find((s) => s.slug === slug);
 
   if (!service) return <NotFound />;
 
   const Icon = service.icon;
-  const others = SERVICES.filter((s) => s.slug !== service.slug);
+  const others = services.filter((s) => s.slug !== service.slug);
 
   return (
     <>
@@ -26,7 +31,7 @@ export default function ServiceDetail() {
         title={service.title}
         image={IMAGES.hero}
         crumbs={[
-          { label: "Serviços", path: "/servicos" },
+          { label: t.servicesPage.crumb, path: "/servicos" },
           { label: service.title },
         ]}
       />
@@ -57,7 +62,7 @@ export default function ServiceDetail() {
             </p>
 
             <h3 className="font-['Barlow_Condensed'] font-bold text-[oklch(0.16_0.005_260)] text-2xl mb-6">
-              O Que Oferecemos
+              {t.serviceDetail.whatWeOffer}
             </h3>
             <ul className="grid sm:grid-cols-2 gap-4 mb-10">
               {service.features.map((f) => (
@@ -73,14 +78,14 @@ export default function ServiceDetail() {
               className="inline-flex items-center gap-2 text-[oklch(0.38_0.18_22)] font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase hover:gap-3 transition-all"
             >
               <ArrowLeft size={16} />
-              Todos os Serviços
+              {t.serviceDetail.allServices}
             </Link>
           </div>
 
           {/* Sidebar: other services */}
           <aside className="lg:col-span-1">
             <div className="bg-[oklch(0.16_0.005_260)] p-6 sticky top-24">
-              <h3 className="font-['Barlow_Condensed'] font-bold text-white text-xl mb-5">Outros Serviços</h3>
+              <h3 className="font-['Barlow_Condensed'] font-bold text-white text-xl mb-5">{t.serviceDetail.otherServices}</h3>
               <div className="space-y-2">
                 {others.map((o) => {
                   const OIcon = o.icon;
@@ -101,7 +106,7 @@ export default function ServiceDetail() {
                 href="/contato"
                 className="mt-6 w-full bg-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.48_0.20_22)] text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 flex items-center justify-center gap-2 transition-colors"
               >
-                Pedir Orçamento
+                {t.serviceDetail.requestQuote}
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -109,7 +114,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <CtaBand title="Precisa Deste Serviço?" subtitle="Fale com a nossa equipa e receba uma proposta ajustada ao seu projeto." />
+      <CtaBand title={t.serviceDetail.ctaTitle} subtitle={t.serviceDetail.ctaSubtitle} />
     </>
   );
 }

@@ -10,11 +10,16 @@ import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import CountUp from "@/components/CountUp";
 import { STATS } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 const HERO_BG = "https://private-us-east-1.manuscdn.com/sessionFile/WhH059VFfKYv4N6lbz6flm/sandbox/15V5z9oyZLSbcU7viXATBY-img-1_1771969417000_na1fn_aGVyb19iZw.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvV2hIMDU5VkZmS1l2NE42bGJ6NmZsbS9zYW5kYm94LzE1VjV6OW95WkxTYmNVN3ZpWEFUQlktaW1nLTFfMTc3MTk2OTQxNzAwMF9uYTFmbl9hR1Z5YjE5aVp3LmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=krg1OK85NtTxIeJPcDHC8OMzegjxLD4ldhi3YGXaAWpbM4NLV1CMAm-7SjuMTQSOdIw1kBy5SWaeft-UsXUhYXWU59wtn7W~WM9I~CwKneErN0Hf5u6HBOeghmpndDw0SzwQLYy~1AoNRIKdFMjRCfxVGca-eSzGoc-BE5w1BwQ9ygN-QF7ElNKqTim4JBS1iUImE3RgKN9NC5AYPVUcSVjgWDkhPZcvqcGBu8X6TGyhv9ZSVpWQ2wCR8jtLdd9ofBvkp~xlQI5OV-QcOUkfy-ZhY065oMnzNXt2X7PX5dD43iDlupDVlXP~TwaCG5mu8FhifPmjeKmP3PJM8jMt-w__";
 
 export default function HeroSection() {
   const [visible, setVisible] = useState(false);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const stats = STATS[lang];
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 100);
@@ -60,7 +65,7 @@ export default function HeroSection() {
           >
             <span className="block w-8 h-0.5 bg-[oklch(0.58_0.21_25)]" />
             <span className="font-['Barlow'] font-semibold text-[oklch(0.72_0.12_60)] text-sm tracking-[0.3em] uppercase">
-              Desde 2005 — Luanda, Angola
+              {t.hero.eyebrow}
             </span>
           </div>
 
@@ -71,9 +76,9 @@ export default function HeroSection() {
             }`}
             style={{ fontSize: "clamp(3rem, 7vw, 6rem)" }}
           >
-            Colaborações
+            {t.hero.titleLine1}
             <br />
-            <span className="text-[oklch(0.58_0.21_25)]">Estratégicas</span>
+            <span className="text-[oklch(0.58_0.21_25)]">{t.hero.titleLine2}</span>
           </h1>
 
           <h2
@@ -82,7 +87,7 @@ export default function HeroSection() {
             }`}
             style={{ fontSize: "clamp(1.8rem, 4vw, 3.5rem)" }}
           >
-            Soluções de Excelência
+            {t.hero.subtitleHeading}
           </h2>
 
           {/* Subtext */}
@@ -91,7 +96,7 @@ export default function HeroSection() {
               visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            Criado em 2005, o Grupo M&B TATI é uma empresa angolana especializada em Petróleo e Gás, com uma vasta rede global de parceiros estratégicos.
+            {t.hero.paragraph}
           </p>
 
           {/* CTAs */}
@@ -104,14 +109,14 @@ export default function HeroSection() {
               onClick={() => scrollTo("#servicos")}
               className="relative overflow-hidden bg-[oklch(0.38_0.18_22)] text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 transition-all duration-300 group shadow-lg shadow-[oklch(0.38_0.18_22)]/30 hover:shadow-xl hover:shadow-[oklch(0.38_0.18_22)]/40"
             >
-              <span className="relative z-10">Nossos Serviços</span>
+              <span className="relative z-10">{t.hero.ctaServices}</span>
               <span className="absolute inset-0 bg-[oklch(0.48_0.20_22)] translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-300" />
             </button>
             <Link
               href="/contato"
               className="border border-white/40 hover:border-white text-white font-['Barlow_Condensed'] font-semibold text-sm tracking-[0.2em] uppercase px-8 py-4 transition-all duration-300 hover:bg-white/10 backdrop-blur-sm"
             >
-              Contate-nos
+              {t.hero.ctaContact}
             </Link>
           </div>
         </div>
@@ -125,7 +130,7 @@ export default function HeroSection() {
       >
         <div className="container pb-16">
           <div className="grid grid-cols-2 md:grid-cols-4 border-t border-white/15">
-            {STATS.map((stat, i) => (
+            {stats.map((stat, i) => (
               <div
                 key={stat.label}
                 className={`pt-6 pb-2 pr-4 ${i > 0 ? "md:pl-8 md:border-l md:border-white/10" : ""}`}

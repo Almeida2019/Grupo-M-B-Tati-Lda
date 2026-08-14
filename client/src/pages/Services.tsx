@@ -9,31 +9,37 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBand from "@/components/CtaBand";
 import { SERVICES, IMAGES } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function Services() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const services = SERVICES[lang];
+
   return (
     <>
       <PageHero
-        eyebrow="O Que Fazemos"
-        title="Nossos"
-        highlight="Serviços"
-        subtitle="Soluções abrangentes para a indústria do petróleo e gás — do procurement estratégico à certificação de soldadura e calibração de instrumentos."
+        eyebrow={t.servicesPage.eyebrow}
+        title={t.servicesPage.title}
+        highlight={t.servicesPage.highlight}
+        subtitle={t.servicesPage.subtitle}
         image={IMAGES.hero}
-        crumbs={[{ label: "Serviços" }]}
+        crumbs={[{ label: t.servicesPage.crumb }]}
       />
 
       <section className="py-24 bg-white">
         <div className="container">
           <SectionHeading
-            eyebrow="Áreas de Atuação"
-            title="Quatro Pilares de"
-            highlight="Excelência"
-            lead="Cada serviço é configurado de forma personalizada para as necessidades específicas de cada cliente."
+            eyebrow={t.servicesPage.sectionEyebrow}
+            title={t.servicesPage.sectionTitle}
+            highlight={t.servicesPage.sectionHighlight}
+            lead={t.servicesPage.lead}
             className="mb-20"
           />
 
           <div className="space-y-20">
-            {SERVICES.map((service, index) => {
+            {services.map((service, index) => {
               const Icon = service.icon;
               const reversed = index % 2 === 1;
               return (
@@ -79,7 +85,7 @@ export default function Services() {
                       href={`/servicos/${service.slug}`}
                       className="inline-flex items-center gap-2 bg-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.48_0.20_22)] text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 transition-colors group"
                     >
-                      Ver Detalhes
+                      {t.servicesPage.viewDetails}
                       <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                     </Link>
                   </div>

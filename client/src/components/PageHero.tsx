@@ -5,6 +5,8 @@
  */
 import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 interface Crumb {
   label: string;
@@ -28,6 +30,9 @@ export default function PageHero({
   image,
   crumbs = [],
 }: PageHeroProps) {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+
   return (
     <section
       className="relative overflow-hidden"
@@ -77,7 +82,7 @@ export default function PageHero({
               href="/"
               className="text-white/50 hover:text-white transition-colors"
             >
-              Início
+              {t.pageHero.home}
             </Link>
             {crumbs.map((c, i) => (
               <span key={i} className="flex items-center gap-1.5">

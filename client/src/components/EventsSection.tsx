@@ -7,10 +7,15 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Calendar, ArrowRight, Megaphone } from "lucide-react";
 import { EVENTS } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function EventsSection() {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const events = EVENTS[lang];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -34,18 +39,18 @@ export default function EventsSection() {
         <div className={`mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="block w-12 h-0.5 bg-[oklch(0.58_0.21_25)] mb-4" />
           <p className="font-['Barlow'] font-semibold text-[oklch(0.72_0.12_60)] text-sm tracking-[0.3em] uppercase mb-2">
-            Novidades
+            {t.eventsSection.eyebrow}
           </p>
           <h2
             className="font-['Barlow_Condensed'] font-extrabold text-white leading-none"
             style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)" }}
           >
-            Eventos & <span className="text-[oklch(0.58_0.21_25)]">Anúncios</span>
+            {t.eventsSection.titlePlain} <span className="text-[oklch(0.58_0.21_25)]">{t.eventsSection.titleHighlight}</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {EVENTS.map((item, index) => (
+          {events.map((item, index) => (
             <Link
               key={item.slug}
               href={`/eventos/${item.slug}`}
@@ -80,7 +85,7 @@ export default function EventsSection() {
               </p>
 
               <div className="flex items-center gap-2 text-[oklch(0.62_0.20_25)] opacity-50 group-hover:opacity-100 transition-all duration-300">
-                <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">Ler Mais</span>
+                <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">{t.eventsSection.readMore}</span>
                 <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
               </div>
 

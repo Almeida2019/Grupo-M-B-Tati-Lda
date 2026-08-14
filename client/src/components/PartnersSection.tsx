@@ -7,10 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { PARTNERS as partners, CLIENTS as clients } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function PartnersSection() {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,17 +35,17 @@ export default function PartnersSection() {
         <div className={`mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="block w-12 h-0.5 bg-[oklch(0.38_0.18_22)] mb-4" />
           <p className="font-['Barlow'] font-semibold text-[oklch(0.38_0.18_22)] text-sm tracking-[0.3em] uppercase mb-2">
-            Nossas Alianças
+            {t.partnersSection.eyebrow}
           </p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2
               className="font-['Barlow_Condensed'] font-extrabold text-[oklch(0.16_0.005_260)] leading-none"
               style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)" }}
             >
-              Alianças Estratégicas
+              {t.partnersSection.title}
             </h2>
             <p className="font-['Source_Sans_3'] text-[oklch(0.5_0.01_260)] max-w-md text-base leading-relaxed">
-              Descubra as parcerias que impulsionam o nosso sucesso e beneficiam os nossos clientes.
+              {t.partnersSection.lead}
             </p>
           </div>
         </div>
@@ -70,16 +74,16 @@ export default function PartnersSection() {
         <div className={`mb-12 transition-all duration-700 delay-200 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="block w-12 h-0.5 bg-[oklch(0.38_0.18_22)] mb-4" />
           <p className="font-['Barlow'] font-semibold text-[oklch(0.38_0.18_22)] text-sm tracking-[0.3em] uppercase mb-2">
-            Quem Confia em Nós
+            {t.partnersSection.clientsEyebrow}
           </p>
           <h2
             className="font-['Barlow_Condensed'] font-extrabold text-[oklch(0.16_0.005_260)] leading-none mb-2"
             style={{ fontSize: "clamp(2rem, 3vw, 2.8rem)" }}
           >
-            Clientes Satisfeitos
+            {t.partnersSection.clientsTitle}
           </h2>
           <p className="font-['Source_Sans_3'] text-[oklch(0.5_0.01_260)] text-base">
-            Dedicados à Excelência no Atendimento às Necessidades dos Nossos Clientes
+            {t.partnersSection.clientsLead}
           </p>
         </div>
 
@@ -107,7 +111,7 @@ export default function PartnersSection() {
             href="/parceiros"
             className="inline-flex items-center gap-2 border border-[oklch(0.38_0.18_22)] text-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.38_0.18_22)] hover:text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 transition-colors group"
           >
-            Ver Todos os Parceiros
+            {t.partnersSection.viewAll}
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </div>

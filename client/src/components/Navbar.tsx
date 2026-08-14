@@ -7,13 +7,17 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { NAV_ITEMS, CONTACT, IMAGES } from "@/data/site";
-
-const primaryNav = NAV_ITEMS.filter((i) => i.path !== "/contato");
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
+  const { lang, toggleLang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const navItems = NAV_ITEMS[lang];
+  const primaryNav = navItems.filter((i) => i.path !== "/contato");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -37,15 +41,26 @@ export default function Navbar() {
         <div className="container flex justify-between items-center">
           <span className="font-['Source_Sans_3'] text-white/70 flex items-center gap-2">
             <Phone size={12} className="text-[oklch(0.72_0.12_60)]" />
-            Consulta Grátis: <span className="text-white font-medium">{CONTACT.freeConsult}</span>
+            {t.navbar.freeConsult} <span className="text-white font-medium">{CONTACT.freeConsult}</span>
           </span>
-          <a
-            href={`mailto:${CONTACT.emails[0]}`}
-            className="flex items-center gap-2 text-white/70 hover:text-[oklch(0.72_0.12_60)] font-['Source_Sans_3'] text-xs tracking-wider transition-colors"
-          >
-            <Mail size={12} />
-            {CONTACT.emails[0]}
-          </a>
+          <div className="flex items-center gap-5">
+            <a
+              href={`mailto:${CONTACT.emails[0]}`}
+              className="flex items-center gap-2 text-white/70 hover:text-[oklch(0.72_0.12_60)] font-['Source_Sans_3'] text-xs tracking-wider transition-colors"
+            >
+              <Mail size={12} />
+              {CONTACT.emails[0]}
+            </a>
+            <button
+              onClick={toggleLang}
+              className="flex items-center gap-1 font-['Barlow_Condensed'] font-semibold text-xs tracking-widest uppercase text-white/70 hover:text-white transition-colors"
+              aria-label="Switch language"
+            >
+              <span className={lang === "pt" ? "text-white" : ""}>PT</span>
+              <span className="text-white/30">/</span>
+              <span className={lang === "en" ? "text-white" : ""}>EN</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -92,7 +107,7 @@ export default function Navbar() {
               href="/contato"
               className="ml-4 bg-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.48_0.20_22)] text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-2.5 transition-colors duration-300 shadow-lg shadow-[oklch(0.38_0.18_22)]/25"
             >
-              Contate-nos
+              {t.navbar.contact}
             </Link>
           </div>
 
@@ -100,7 +115,7 @@ export default function Navbar() {
           <button
             className="md:hidden text-white p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Alternar menu"
+            aria-label={t.navbar.toggleMenu}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -110,7 +125,7 @@ export default function Navbar() {
         {mobileOpen && (
           <div className="md:hidden bg-[oklch(0.12_0.005_260)] border-t border-white/10">
             <div className="container py-4 flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.path}
                   href={item.path}
@@ -132,6 +147,15 @@ export default function Navbar() {
                   <Mail size={14} />
                   {CONTACT.emails[0]}
                 </a>
+                <button
+                  onClick={toggleLang}
+                  className="flex items-center gap-1.5 font-['Barlow_Condensed'] font-semibold text-sm tracking-widest uppercase text-white/70 hover:text-white transition-colors px-4 py-2"
+                  aria-label="Switch language"
+                >
+                  <span className={lang === "pt" ? "text-white" : ""}>PT</span>
+                  <span className="text-white/30">/</span>
+                  <span className={lang === "en" ? "text-white" : ""}>EN</span>
+                </button>
               </div>
             </div>
           </div>

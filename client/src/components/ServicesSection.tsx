@@ -8,8 +8,10 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { SERVICES, type Service } from "@/data/site";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { TRANSLATIONS } from "@/lib/i18n";
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
+function ServiceCard({ service, index, learnMoreLabel }: { service: Service; index: number; learnMoreLabel: string }) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLAnchorElement>(null);
 
@@ -71,7 +73,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         </p>
 
         <div className="flex items-center gap-2 text-[oklch(0.38_0.18_22)] opacity-50 group-hover:opacity-100 transition-all duration-300">
-          <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">Saber Mais</span>
+          <span className="font-['Barlow_Condensed'] font-semibold text-sm tracking-wider uppercase">{learnMoreLabel}</span>
           <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
         </div>
       </div>
@@ -84,6 +86,9 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 export default function ServicesSection() {
   const [titleVisible, setTitleVisible] = useState(false);
   const titleRef = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+  const services = SERVICES[lang];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -97,7 +102,7 @@ export default function ServicesSection() {
   return (
     <section id="servicos" className="py-24 bg-[oklch(0.97_0.008_60)] relative overflow-hidden">
       <div className="section-number" style={{ fontSize: "clamp(4.5rem, 15vw, 12rem)", top: "-2rem", right: "-1rem" }}>
-        SERVIÇOS
+        {lang === "pt" ? "SERVIÇOS" : "SERVICES"}
       </div>
 
       <div className="container relative z-10">
@@ -108,22 +113,22 @@ export default function ServicesSection() {
           }`}
         >
           <SectionHeading
-            eyebrow="O Que Fazemos"
-            title="Nossos Serviços"
-            lead="Soluções abrangentes para a indústria do petróleo e gás, procurement estratégico e serviços especializados de certificação."
+            eyebrow={t.servicesSection.eyebrow}
+            title={t.servicesSection.title}
+            lead={t.servicesSection.lead}
           />
           <Link
             href="/servicos"
             className="flex-shrink-0 self-start md:self-auto inline-flex items-center gap-2 border border-[oklch(0.38_0.18_22)] text-[oklch(0.38_0.18_22)] hover:bg-[oklch(0.38_0.18_22)] hover:text-white font-['Barlow_Condensed'] font-bold text-sm tracking-[0.15em] uppercase px-6 py-3 transition-colors group"
           >
-            Ver Todos
+            {t.servicesSection.viewAll}
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service, index) => (
-            <ServiceCard key={service.slug} service={service} index={index} />
+          {services.map((service, index) => (
+            <ServiceCard key={service.slug} service={service} index={index} learnMoreLabel={t.servicesSection.learnMore} />
           ))}
         </div>
       </div>
